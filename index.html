@@ -1,0 +1,1531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
+  <title>Santa's Secret Christmas Party — Kawaii Storybook Invitation</title>
+  <style>
+    :root {
+      --forest: #23533a;
+      --forest-dark: #183c2b;
+      --berry: #b83232;
+      --berry-dark: #8e2323;
+      --cream: #fff6e5;
+      --cream-card: #fffdf9;
+      --choco: #5c3a21;
+      --choco-soft: #7b543b;
+      --gold: #e6b85c;
+      --gold-light: #f6e2b8;
+      --dress-red: #b83232;
+      --dress-teal: #1f7a6c;
+      --dress-brown: #5c3a21;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Rounded", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--forest-dark);
+      background-image:
+        radial-gradient(circle at 18% 15%, rgba(230, 184, 92, 0.16) 0%, transparent 45%),
+        radial-gradient(circle at 82% 85%, rgba(184, 50, 50, 0.18) 0%, transparent 50%),
+        repeating-linear-gradient(
+          45deg,
+          rgba(255, 246, 229, 0.03) 0px,
+          rgba(255, 246, 229, 0.03) 12px,
+          transparent 12px,
+          transparent 24px
+        );
+      color: var(--choco);
+      line-height: 1.5;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      min-height: 100vh;
+      min-height: 100dvh;
+      padding: 14px 10px calc(28px + env(safe-area-inset-bottom));
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+    }
+
+    @media (min-width: 640px) {
+      body {
+        padding: 32px 20px calc(44px + env(safe-area-inset-bottom));
+      }
+    }
+
+    /* Non-blocking Pure CSS Snowflakes */
+    .snow-layer {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    .snowflake {
+      position: absolute;
+      top: -20px;
+      color: rgba(255, 250, 240, 0.72);
+      font-size: 14px;
+      user-select: none;
+      animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+      0% {
+        transform: translateY(-20px) translateX(0px) rotate(0deg);
+        opacity: 0;
+      }
+      12% {
+        opacity: 0.85;
+      }
+      88% {
+        opacity: 0.85;
+      }
+      100% {
+        transform: translateY(105vh) translateX(18px) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    /* Main Storybook Frame */
+    .storybook-shell {
+      position: relative;
+      z-index: 5;
+      width: 100%;
+      max-width: 680px;
+      background-color: var(--cream);
+      background-image: radial-gradient(rgba(92, 58, 33, 0.045) 1px, transparent 0);
+      background-size: 18px 18px;
+      border: 5px solid var(--gold);
+      border-radius: 28px;
+      box-shadow:
+        0 18px 44px rgba(10, 25, 17, 0.45),
+        inset 0 0 0 3px #fffdf9,
+        inset 0 0 0 6px rgba(230, 184, 92, 0.4);
+      overflow: hidden;
+    }
+
+    /* Header Banner */
+    .story-header {
+      position: relative;
+      background: linear-gradient(180deg, #285e42 0%, var(--forest) 100%);
+      color: var(--cream);
+      text-align: center;
+      padding: 16px 14px 28px;
+      overflow: hidden;
+    }
+
+    .garland-svg {
+      display: block;
+      width: 100%;
+      height: 26px;
+      margin: 0 auto 4px;
+    }
+
+    .cast-row {
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 6px;
+      margin: 4px auto 10px;
+      max-width: 100%;
+    }
+
+    @media (min-width: 480px) {
+      .cast-row {
+        gap: 14px;
+      }
+    }
+
+    .cast-item {
+      flex: 0 1 auto;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .cast-sm svg {
+      width: 50px;
+      height: 60px;
+    }
+
+    .cast-lg svg {
+      width: 70px;
+      height: 72px;
+    }
+
+    @media (min-width: 480px) {
+      .cast-sm svg {
+        width: 64px;
+        height: 76px;
+      }
+      .cast-lg svg {
+        width: 88px;
+        height: 90px;
+      }
+    }
+
+    @keyframes gentleBob {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
+
+    .bob-1 { animation: gentleBob 3.4s ease-in-out infinite; }
+    .bob-2 { animation: gentleBob 3.9s ease-in-out 0.4s infinite; }
+
+    .edition-pill {
+      display: inline-block;
+      background: var(--forest-dark);
+      border: 1.5px solid rgba(230, 184, 92, 0.7);
+      color: #f8dfa8;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .main-title {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(23px, 6.2vw, 38px);
+      font-weight: 700;
+      line-height: 1.18;
+      color: var(--cream);
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+    }
+
+    .main-subtitle {
+      margin: 6px 0 0;
+      font-size: 13.5px;
+      font-style: italic;
+      color: #f6e2b8;
+      font-weight: 600;
+    }
+
+    .scallop-edge {
+      position: absolute;
+      bottom: -1px;
+      left: 0;
+      width: 100%;
+      height: 14px;
+      display: block;
+    }
+
+    /* Views & Transitions */
+    .view-section {
+      padding: 20px 14px 20px;
+    }
+
+    @media (min-width: 640px) {
+      .view-section {
+        padding: 28px 28px 26px;
+      }
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .animate-in {
+      animation: fadeSlideUp 0.28s ease-out forwards;
+    }
+
+    /* Portal Header */
+    .portal-heading-wrap {
+      text-align: center;
+      margin-bottom: 18px;
+    }
+
+    .portal-title-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .portal-title {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(22px, 5.5vw, 28px);
+      color: var(--berry);
+      font-weight: 700;
+    }
+
+    .portal-desc {
+      margin: 0;
+      font-size: 14px;
+      color: var(--choco-soft);
+      font-weight: 600;
+      line-height: 1.45;
+    }
+
+    /* =========================================================================
+       SPACIOUS GUEST GRID — ZERO TRUNCATION, ZERO ELLIPSIS, FULL NAME DISPLAY
+       ========================================================================= */
+    .guest-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 11px;
+      margin-bottom: 4px;
+    }
+
+    @media (min-width: 350px) {
+      .guest-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+      }
+    }
+
+    @media (min-width: 540px) {
+      .guest-grid {
+        gap: 14px;
+      }
+    }
+
+    .guest-card-btn {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 100%;
+      min-height: 64px;
+      padding: 11px 12px;
+      border-radius: 18px;
+      background: linear-gradient(180deg, #ffffff 0%, #fff2da 100%);
+      border: 2px solid #e2be82;
+      box-shadow: 0 3px 0 #cfa35e, 0 6px 14px rgba(92, 58, 33, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 10px;
+      cursor: pointer;
+      touch-action: manipulation;
+      text-align: left;
+      overflow: visible;
+      transition: transform 0.14s ease, border-color 0.14s ease;
+    }
+
+    @media (min-width: 540px) {
+      .guest-card-btn {
+        padding: 13px 16px;
+        gap: 12px;
+      }
+    }
+
+    .guest-card-btn:hover {
+      border-color: var(--berry);
+      transform: translateY(-2px);
+    }
+
+    .guest-card-btn:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 #cfa35e;
+    }
+
+    .guest-avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 12px;
+      background: #fff8ea;
+      border: 1.5px solid var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 19px;
+      flex-shrink: 0;
+    }
+
+    .guest-info {
+      flex: 1;
+      min-width: 0;
+      overflow: visible;
+    }
+
+    .guest-for-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #9b7054;
+      line-height: 1.2;
+      margin-bottom: 2px;
+    }
+
+    .guest-tap-hint {
+      color: var(--berry);
+      font-size: 11px;
+    }
+
+    .guest-name-text {
+      display: block;
+      width: 100%;
+      font-size: clamp(15px, 4.2vw, 18px);
+      font-weight: 800;
+      color: var(--forest);
+      line-height: 1.25;
+      white-space: normal;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+      overflow: visible;
+      text-overflow: clip;
+    }
+
+    /* Personal Invitation View */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .back-btn {
+      appearance: none;
+      -webkit-appearance: none;
+      min-height: 46px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      border: 2px solid #183c2b;
+      background: var(--forest);
+      color: var(--cream);
+      font-size: 14px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      touch-action: manipulation;
+      box-shadow: 0 3px 0 var(--forest-dark);
+    }
+
+    .back-btn:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 var(--forest-dark);
+    }
+
+    .vip-tag {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--gold-light);
+      color: var(--choco);
+      border: 1.5px solid var(--gold);
+    }
+
+    .invite-paper {
+      background: var(--cream-card);
+      border: 3px solid var(--gold);
+      border-radius: 24px;
+      padding: 20px 15px;
+      box-shadow: inset 0 0 0 2px rgba(230, 184, 92, 0.22);
+    }
+
+    @media (min-width: 540px) {
+      .invite-paper {
+        padding: 26px 24px;
+      }
+    }
+
+    .invite-hero {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    /* Prominent Full-Name "To:" Centerpiece Ribbon */
+    .to-ribbon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      background: var(--berry);
+      color: var(--cream);
+      border: 2.5px solid #ffd166;
+      border-radius: 24px;
+      padding: 10px 24px;
+      font-size: clamp(21px, 6.2vw, 30px);
+      font-weight: 800;
+      line-height: 1.25;
+      box-shadow: 0 5px 14px rgba(184, 50, 50, 0.26);
+      margin-bottom: 14px;
+      max-width: 100%;
+      white-space: normal;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+      overflow: visible;
+    }
+
+    .to-name-highlight {
+      text-decoration: underline;
+      text-decoration-color: #ffd166;
+      text-decoration-style: wavy;
+      text-underline-offset: 5px;
+      white-space: normal;
+      overflow: visible;
+    }
+
+    .invite-welcome-title {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(23px, 5.8vw, 31px);
+      color: var(--forest);
+      line-height: 1.22;
+    }
+
+    .invite-welcome-sub {
+      margin: 8px 0 0;
+      font-size: 14px;
+      color: var(--choco-soft);
+      font-weight: 600;
+      line-height: 1.45;
+      white-space: normal;
+      overflow: visible;
+    }
+
+    .greeting-guest-name {
+      color: var(--berry);
+      font-weight: 800;
+      white-space: normal;
+      overflow: visible;
+    }
+
+    /* Event Details Rows */
+    .details-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .detail-box {
+      background: #fffaf0;
+      border: 2px dashed rgba(92, 58, 33, 0.28);
+      border-radius: 18px;
+      padding: 13px 14px;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .detail-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 21px;
+      flex-shrink: 0;
+      border: 1.5px solid rgba(92, 58, 33, 0.15);
+    }
+
+    .icon-red { background: #fde9e9; }
+    .icon-green { background: #e6f4ec; }
+    .icon-gold { background: #fff2d6; }
+    .icon-teal { background: #e6f5f2; }
+
+    .detail-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .detail-label {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: #8c6449;
+      margin-bottom: 2px;
+    }
+
+    .detail-value {
+      font-size: 16.5px;
+      font-weight: 800;
+      color: var(--choco);
+    }
+
+    .detail-value.tba {
+      color: #9e6b21;
+      font-style: italic;
+    }
+
+    .detail-value.budget {
+      color: var(--berry);
+    }
+
+    /* Late Arrival Punishment Pill Badge */
+    .punish-badge {
+      display: inline-block;
+      margin-top: 7px;
+      background: linear-gradient(180deg, #fff0f0 0%, #ffe0e0 100%);
+      border: 1.5px solid #e06c6c;
+      color: #8f1d1d;
+      font-size: 12.5px;
+      font-weight: 800;
+      line-height: 1.35;
+      padding: 6px 11px;
+      border-radius: 12px;
+      box-shadow: 0 2px 6px rgba(184, 50, 50, 0.12);
+    }
+
+    /* Dress Code Swatches ONLY (No text labels) */
+    .dress-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .dress-circles-group {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 4px 2px;
+    }
+
+    .color-dot {
+      display: inline-block;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 3px solid #fffdf9;
+      box-shadow:
+        0 0 0 2.5px var(--gold),
+        0 4px 10px rgba(92, 58, 33, 0.22),
+        inset 0 2px 4px rgba(255, 255, 255, 0.4);
+    }
+
+    /* Surprise Teaser Banner */
+    .teaser-card {
+      background: linear-gradient(145deg, #26593e 0%, #193d2a 100%);
+      border: 3px solid var(--gold);
+      border-radius: 20px;
+      padding: 18px 14px;
+      text-align: center;
+      color: var(--cream);
+      box-shadow: 0 8px 20px rgba(24, 60, 43, 0.25);
+    }
+
+    .teaser-illustrations {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      margin-bottom: 10px;
+    }
+
+    .teaser-quote {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 16.5px;
+      font-weight: 700;
+      color: #ffd166;
+      line-height: 1.4;
+    }
+
+    .teaser-sub {
+      margin: 6px 0 0;
+      font-size: 12.5px;
+      color: #f6e2b8;
+      font-weight: 600;
+      line-height: 1.4;
+    }
+
+    /* QR Code Portal Section (Hidden by default until 24 December 2026) */
+    .qr-section {
+      margin-top: 20px;
+      background: #fffaf0;
+      border: 2.5px dashed rgba(92, 58, 33, 0.3);
+      border-radius: 20px;
+      padding: 16px;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      text-align: center;
+    }
+
+    .qr-section.is-unlocked {
+      display: flex;
+    }
+
+    @media (min-width: 560px) {
+      .qr-section.is-unlocked {
+        flex-direction: row;
+        text-align: left;
+        padding: 18px 20px;
+        gap: 18px;
+      }
+    }
+
+    .qr-frame {
+      flex-shrink: 0;
+      background: #ffffff;
+      border: 2px solid var(--gold);
+      border-radius: 16px;
+      padding: 10px;
+      box-shadow: 0 4px 10px rgba(92, 58, 33, 0.08);
+    }
+
+    #qr-svg-container {
+      width: 128px;
+      height: 128px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto;
+    }
+
+    #qr-svg-container svg {
+      width: 128px;
+      height: 128px;
+      display: block;
+    }
+
+    .qr-caption {
+      display: block;
+      margin-top: 6px;
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      color: var(--forest);
+    }
+
+    .qr-info-title {
+      margin: 0 0 4px;
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--forest);
+    }
+
+    .qr-url-pill {
+      display: inline-block;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--choco);
+      background: #f4e6cc;
+      border: 1px solid #dfc08c;
+      padding: 4px 9px;
+      border-radius: 8px;
+      word-break: break-all;
+      margin-bottom: 8px;
+    }
+
+    .wifi-note {
+      background: #fdf0ed;
+      border: 1.5px solid #e6b3ab;
+      border-radius: 12px;
+      padding: 8px 10px;
+      font-size: 12px;
+      line-height: 1.45;
+      color: #7d2c2c;
+    }
+
+    /* =========================================================================
+       POLISHED STORYBOOK FOOTER (CLEAN SEPARATION + BALANCED MOBILE & HDMI)
+       ========================================================================= */
+    .story-footer {
+      background: linear-gradient(180deg, #f9ecd4 0%, #f1dfb9 100%);
+      border-top: 2px dashed rgba(92, 58, 33, 0.28);
+      padding: 16px 16px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-align: center;
+      line-height: 1.45;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--choco-soft);
+    }
+
+    .footer-icons {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      font-size: 17px;
+      line-height: 1;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Non-blocking CSS Snowflakes -->
+  <div class="snow-layer" aria-hidden="true">
+    <span class="snowflake" style="left:6%; animation-duration:9s; animation-delay:0s;">❄</span>
+    <span class="snowflake" style="left:19%; animation-duration:12s; animation-delay:2s; font-size:11px;">✦</span>
+    <span class="snowflake" style="left:33%; animation-duration:10s; animation-delay:4s;">❄</span>
+    <span class="snowflake" style="left:48%; animation-duration:13s; animation-delay:1s; font-size:16px;">❄</span>
+    <span class="snowflake" style="left:64%; animation-duration:9.5s; animation-delay:3s; font-size:11px;">✦</span>
+    <span class="snowflake" style="left:79%; animation-duration:11.5s; animation-delay:0.5s;">❄</span>
+    <span class="snowflake" style="left:91%; animation-duration:10.5s; animation-delay:2.5s;">❄</span>
+  </div>
+
+  <main class="storybook-shell">
+
+    <!-- Storybook Illustrated Header -->
+    <header class="story-header">
+      <!-- Fairy Lights Garland -->
+      <svg class="garland-svg" width="600" height="26" viewBox="0 0 600 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M0 5 Q 150 24, 300 7 T 600 8" stroke="#e6b85c" stroke-width="2.5" fill="none" />
+        <circle cx="70" cy="14" r="5" fill="#b83232" />
+        <circle cx="150" cy="16" r="5" fill="#ffd166" />
+        <circle cx="230" cy="11" r="5" fill="#fff6e5" />
+        <circle cx="300" cy="8" r="5" fill="#b83232" />
+        <circle cx="380" cy="13" r="5" fill="#1f7a6c" />
+        <circle cx="460" cy="15" r="5" fill="#ffd166" />
+        <circle cx="535" cy="10" r="5" fill="#b83232" />
+      </svg>
+
+      <!-- Kawaii Christmas Cast: Tree, Santa, Reindeer, Snowman -->
+      <div class="cast-row">
+        <!-- Kawaii Christmas Tree -->
+        <div class="cast-item cast-sm bob-2">
+          <svg width="64" height="76" viewBox="0 0 90 110" xmlns="http://www.w3.org/2000/svg" aria-label="Cute Christmas Tree">
+            <rect x="38" y="86" width="14" height="16" rx="4" fill="#7a4b32" />
+            <path d="M45 24 L14 88 Q45 94 76 88 Z" fill="#2e7d4f" stroke="#183c2b" stroke-width="2.5" stroke-linejoin="round" />
+            <path d="M45 18 L20 66 Q45 72 70 66 Z" fill="#38945e" stroke="#183c2b" stroke-width="2.5" stroke-linejoin="round" />
+            <path d="M45 12 L26 44 Q45 49 64 44 Z" fill="#47ad71" stroke="#183c2b" stroke-width="2.5" stroke-linejoin="round" />
+            <polygon points="45,2 48,10 57,10 50,15 52,23 45,18 38,23 40,15 33,10 42,10" fill="#ffd166" stroke="#c98a1e" stroke-width="1.5" />
+            <circle cx="35" cy="36" r="3.5" fill="#b83232" />
+            <circle cx="55" cy="38" r="3.5" fill="#ffd166" />
+            <circle cx="30" cy="58" r="4" fill="#fff6e5" />
+            <circle cx="59" cy="56" r="4" fill="#b83232" />
+            <circle cx="45" cy="76" r="4" fill="#ffd166" />
+            <circle cx="26" cy="79" r="3.5" fill="#b83232" />
+            <circle cx="64" cy="79" r="3.5" fill="#1f7a6c" />
+            <circle cx="40" cy="49" r="1.8" fill="#183c2b" />
+            <circle cx="50" cy="49" r="1.8" fill="#183c2b" />
+            <path d="M43 51 Q45 53.5 47 51" stroke="#183c2b" stroke-width="1.6" stroke-linecap="round" fill="none" />
+          </svg>
+        </div>
+
+        <!-- Kawaii Santa Claus -->
+        <div class="cast-item cast-lg bob-1">
+          <svg width="88" height="90" viewBox="0 0 110 110" xmlns="http://www.w3.org/2000/svg" aria-label="Cute Santa Claus">
+            <path d="M80 68 Q98 54 94 42" stroke="#b83232" stroke-width="13" stroke-linecap="round" fill="none" />
+            <circle cx="94" cy="41" r="6.5" fill="#fff6e5" stroke="#5c3a21" stroke-width="2" />
+            <rect x="27" y="62" width="56" height="36" rx="18" fill="#b83232" stroke="#5c3a21" stroke-width="2.5" />
+            <rect x="28" y="78" width="54" height="8" fill="#5c3a21" />
+            <rect x="48" y="75.5" width="14" height="13" rx="3" fill="#ffd166" stroke="#5c3a21" stroke-width="2" />
+            <circle cx="55" cy="44" r="21" fill="#ffe0c8" stroke="#5c3a21" stroke-width="2.5" />
+            <path d="M33 46 C31 66, 44 74, 55 74 C66 74, 79 66, 77 46 C71 53, 62 54, 55 52 C48 54, 39 53, 33 46 Z" fill="#ffffff" stroke="#5c3a21" stroke-width="2.2" stroke-linejoin="round" />
+            <circle cx="46" cy="42" r="2.4" fill="#5c3a21" />
+            <circle cx="64" cy="42" r="2.4" fill="#5c3a21" />
+            <ellipse cx="41" cy="46" rx="4" ry="2.5" fill="#ff8fa3" opacity="0.75" />
+            <ellipse cx="69" cy="46" rx="4" ry="2.5" fill="#ff8fa3" opacity="0.75" />
+            <circle cx="55" cy="45.5" r="3" fill="#e05a5a" />
+            <path d="M33 32 C35 12, 68 8, 84 24 C76 26, 73 30, 75 33 Z" fill="#b83232" stroke="#5c3a21" stroke-width="2.5" stroke-linejoin="round" />
+            <rect x="31" y="27" width="48" height="10" rx="5" fill="#ffffff" stroke="#5c3a21" stroke-width="2.2" />
+            <circle cx="86" cy="25" r="6" fill="#ffffff" stroke="#5c3a21" stroke-width="2.2" />
+          </svg>
+        </div>
+
+        <!-- Kawaii Reindeer -->
+        <div class="cast-item cast-lg bob-2">
+          <svg width="88" height="90" viewBox="0 0 110 110" xmlns="http://www.w3.org/2000/svg" aria-label="Cute Reindeer">
+            <path d="M40 30 L32 10 M36 20 L25 18 M38 15 L44 9" stroke="#7a4b32" stroke-width="4" stroke-linecap="round" />
+            <path d="M70 30 L78 10 M74 20 L85 18 M72 15 L66 9" stroke="#7a4b32" stroke-width="4" stroke-linecap="round" />
+            <ellipse cx="28" cy="36" rx="8" ry="5" transform="rotate(-20 28 36)" fill="#b57b52" stroke="#5c3a21" stroke-width="2.2" />
+            <ellipse cx="82" cy="36" rx="8" ry="5" transform="rotate(20 82 36)" fill="#b57b52" stroke="#5c3a21" stroke-width="2.2" />
+            <rect x="33" y="66" width="44" height="32" rx="16" fill="#b57b52" stroke="#5c3a21" stroke-width="2.5" />
+            <path d="M34 66 Q55 74 76 66" stroke="#b83232" stroke-width="9" stroke-linecap="round" />
+            <path d="M64 68 L69 86" stroke="#b83232" stroke-width="8" stroke-linecap="round" />
+            <circle cx="55" cy="46" r="22" fill="#c68b5e" stroke="#5c3a21" stroke-width="2.5" />
+            <ellipse cx="55" cy="54" rx="12" ry="9" fill="#f6dfc4" />
+            <circle cx="45" cy="43" r="2.5" fill="#5c3a21" />
+            <circle cx="65" cy="43" r="2.5" fill="#5c3a21" />
+            <ellipse cx="39" cy="48" rx="3.8" ry="2.2" fill="#ff8fa3" opacity="0.7" />
+            <ellipse cx="71" cy="48" rx="3.8" ry="2.2" fill="#ff8fa3" opacity="0.7" />
+            <circle cx="55" cy="51" r="5" fill="#d93838" stroke="#5c3a21" stroke-width="1.8" />
+            <circle cx="53.5" cy="49.5" r="1.5" fill="#ffffff" />
+            <path d="M51 57 Q55 60 59 57" stroke="#5c3a21" stroke-width="2" stroke-linecap="round" fill="none" />
+          </svg>
+        </div>
+
+        <!-- Kawaii Snowman -->
+        <div class="cast-item cast-sm bob-1">
+          <svg width="64" height="76" viewBox="0 0 90 110" xmlns="http://www.w3.org/2000/svg" aria-label="Cute Snowman">
+            <path d="M23 64 L8 52 M13 56 L10 49" stroke="#6e4732" stroke-width="3" stroke-linecap="round" />
+            <path d="M67 64 L82 52 M77 56 L80 49" stroke="#6e4732" stroke-width="3" stroke-linecap="round" />
+            <circle cx="45" cy="76" r="24" fill="#ffffff" stroke="#5c3a21" stroke-width="2.3" />
+            <circle cx="45" cy="43" r="17" fill="#ffffff" stroke="#5c3a21" stroke-width="2.3" />
+            <circle cx="45" cy="70" r="2.3" fill="#5c3a21" />
+            <circle cx="45" cy="80" r="2.3" fill="#5c3a21" />
+            <path d="M31 55 Q45 61 59 55" stroke="#1f7a6c" stroke-width="7" stroke-linecap="round" />
+            <path d="M52 57 L55 73" stroke="#1f7a6c" stroke-width="6.5" stroke-linecap="round" />
+            <circle cx="39" cy="40" r="2" fill="#5c3a21" />
+            <circle cx="51" cy="40" r="2" fill="#5c3a21" />
+            <polygon points="45,42 56,45 45,47" fill="#f27d26" />
+            <rect x="31" y="24" width="28" height="4.5" rx="2" fill="#5c3a21" />
+            <rect x="35" y="10" width="20" height="15" rx="3" fill="#5c3a21" />
+            <rect x="35" y="20" width="20" height="3.5" fill="#b83232" />
+          </svg>
+        </div>
+      </div>
+
+      <div class="edition-pill">✦ Storybook Edition · 2026 ✦</div>
+      <h1 class="main-title">Santa's Secret Invitations</h1>
+      <p class="main-subtitle">A cozy Christmas gathering filled with warmth, cheer &amp; surprises</p>
+
+      <!-- Scalloped Bottom Edge -->
+      <svg class="scallop-edge" width="600" height="14" viewBox="0 0 600 20" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0,20 L0,8 Q15,20 30,8 Q45,20 60,8 Q75,20 90,8 Q105,20 120,8 Q135,20 150,8 Q165,20 180,8 Q195,20 210,8 Q225,20 240,8 Q255,20 270,8 Q285,20 300,8 Q315,20 330,8 Q345,20 360,8 Q375,20 390,8 Q405,20 420,8 Q435,20 450,8 Q465,20 480,8 Q495,20 510,8 Q525,20 540,8 Q555,20 570,8 Q585,20 600,8 L600,20 Z" fill="#fff6e5" />
+      </svg>
+    </header>
+
+    <!-- =============================================================== -->
+    <!-- VIEW 1: SHARED GUEST PORTAL (8 GUESTS + DATE-GATED SVG QR CODE) -->
+    <!-- =============================================================== -->
+    <section id="portal-view" class="view-section animate-in">
+      <div class="portal-heading-wrap">
+        <div class="portal-title-row">
+          <!-- Candy Cane SVG -->
+          <svg width="28" height="28" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M18 42 V18 C18 11 30 11 30 18 V22" stroke="#fffdf9" stroke-width="8" stroke-linecap="round" />
+            <path d="M18 42 V18 C18 11 30 11 30 18 V22" stroke="#b83232" stroke-width="8" stroke-linecap="round" stroke-dasharray="5 6" />
+          </svg>
+          <h2 class="portal-title">Who are you? ✨</h2>
+          <!-- Gift Box SVG -->
+          <svg width="28" height="28" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect x="8" y="20" width="32" height="22" rx="4" fill="#b83232" stroke="#5c3a21" stroke-width="2.2" />
+            <rect x="6" y="14" width="36" height="7" rx="3" fill="#d94545" stroke="#5c3a21" stroke-width="2.2" />
+            <rect x="21" y="14" width="6" height="28" fill="#ffd166" />
+            <path d="M24 14 C17 6, 11 11, 18 14 Z" fill="#ffd166" stroke="#5c3a21" stroke-width="1.8" />
+            <path d="M24 14 C31 6, 37 11, 30 14 Z" fill="#ffd166" stroke="#5c3a21" stroke-width="1.8" />
+          </svg>
+        </div>
+        <p class="portal-desc">
+          Tap any name below to open that guest's personal Christmas card.<br />
+          Everyone is welcome to view each other's invitation!
+        </p>
+      </div>
+
+      <!-- 8 Guests Grid -->
+      <div id="guest-grid" class="guest-grid"></div>
+
+      <!-- QR Code & Local Network Info Card (Hidden until 24 Dec 2026) -->
+      <div id="qr-section" class="qr-section" hidden>
+        <div class="qr-frame">
+          <div id="qr-svg-container" aria-label="QR Code for http://192.168.0.200:3000/christmas/"></div>
+          <span class="qr-caption">SCAN TO OPEN</span>
+        </div>
+
+        <div>
+          <h3 class="qr-info-title">📱 Share Party Invitation Link</h3>
+          <div class="qr-url-pill">http://192.168.0.200:3000/christmas/</div>
+          <div class="wifi-note">
+            <strong>⚠️ Local Wi-Fi Reminder:</strong>
+            <code>192.168.0.200</code> is a local LAN IP address. Friends can scan and open this link when connected to the <strong>same Wi-Fi network</strong>. Once deployed to a public URL, re-generate the QR code for mobile data access!
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =============================================================== -->
+    <!-- VIEW 2: PERSONAL STORYBOOK INVITATION CARD                      -->
+    <!-- =============================================================== -->
+    <section id="invite-view" class="view-section hidden">
+      <div class="top-bar">
+        <button type="button" id="back-btn" class="back-btn">
+          <span>←</span> Back to Guest List
+        </button>
+        <span class="vip-tag">VIP Guest Pass</span>
+      </div>
+
+      <div class="invite-paper">
+        <div class="invite-hero">
+          <div class="to-ribbon">
+            <span>✉️</span>
+            <span>To: <span id="guest-name-display" class="to-name-highlight">Guest</span></span>
+          </div>
+          <h2 class="invite-welcome-title">Welcome to Christmas Party! 🎄</h2>
+          <p class="invite-welcome-sub">
+            Dear <span id="greeting-guest-name" class="greeting-guest-name">Guest</span>, Santa has personally prepared this magical Christmas Eve invitation for you!
+          </p>
+        </div>
+
+        <div class="details-stack">
+          <!-- Date -->
+          <div class="detail-box">
+            <div class="detail-icon icon-red">📅</div>
+            <div class="detail-body">
+              <div class="detail-label">Date</div>
+              <div class="detail-value">24 December 2026</div>
+            </div>
+          </div>
+
+          <!-- Time + Late Arrival Warning Badge -->
+          <div class="detail-box">
+            <div class="detail-icon icon-green">🕖</div>
+            <div class="detail-body">
+              <div class="detail-label">Time</div>
+              <div class="detail-value">7:00 PM</div>
+              <div class="punish-badge">Arrive before 7:00 PM — Late arrivals get punished 😈</div>
+            </div>
+          </div>
+
+          <!-- Venue -->
+          <div class="detail-box">
+            <div class="detail-icon icon-gold">📍</div>
+            <div class="detail-body">
+              <div class="detail-label">Venue</div>
+              <div class="detail-value tba">To be announced ✨</div>
+            </div>
+          </div>
+
+          <!-- Gift Budget -->
+          <div class="detail-box">
+            <div class="detail-icon icon-red">🎁</div>
+            <div class="detail-body">
+              <div class="detail-label">Gift Budget</div>
+              <div class="detail-value budget">RM50 – RM100</div>
+            </div>
+          </div>
+
+          <!-- Dress Code: ONLY Three Solid Color Circles, NO Color Text Labels -->
+          <div class="detail-box">
+            <div class="detail-icon icon-teal">👗</div>
+            <div class="detail-body dress-row">
+              <div>
+                <div class="detail-label">Dress Code</div>
+                <div style="font-size: 12.5px; color: #7b543b; font-weight: 600;">Match any festive shade</div>
+              </div>
+              <div class="dress-circles-group" role="img" aria-label="Dress code color swatches">
+                <span class="color-dot" style="background-color: #b83232;"></span>
+                <span class="color-dot" style="background-color: #1f7a6c;"></span>
+                <span class="color-dot" style="background-color: #5c3a21;"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mystery Teaser Card with Santa Bucks, Gift & Candy Cane SVGs -->
+        <div class="teaser-card">
+          <div class="teaser-illustrations">
+            <!-- Kawaii Santa Bucks SVG -->
+            <svg width="78" height="44" viewBox="0 0 120 68" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Cute Santa Bucks">
+              <rect x="4" y="6" width="112" height="56" rx="10" fill="#3c8d5e" stroke="#fff6e5" stroke-width="3" />
+              <rect x="11" y="12" width="98" height="44" rx="6" stroke="#ffd166" stroke-width="1.8" stroke-dasharray="4 3" />
+              <circle cx="60" cy="34" r="15" fill="#fff6e5" />
+              <circle cx="60" cy="36" r="8" fill="#ffe0c8" />
+              <path d="M52 29 C54 20, 66 20, 68 29 Z" fill="#b83232" />
+              <circle cx="57" cy="35" r="1.2" fill="#5c3a21" />
+              <circle cx="63" cy="35" r="1.2" fill="#5c3a21" />
+              <circle cx="60" cy="37.5" r="1.6" fill="#b83232" />
+              <text x="22" y="39" fill="#ffd166" font-weight="800" font-size="14">$</text>
+              <text x="90" y="39" fill="#ffd166" font-weight="800" font-size="14">$</text>
+            </svg>
+
+            <!-- Kawaii Gift Box SVG -->
+            <svg width="44" height="44" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Cute Gift Box">
+              <rect x="10" y="23" width="36" height="25" rx="5" fill="#b83232" stroke="#fff6e5" stroke-width="2.5" />
+              <rect x="7" y="16" width="42" height="8" rx="3.5" fill="#d94545" stroke="#fff6e5" stroke-width="2.5" />
+              <rect x="24.5" y="16" width="7" height="32" fill="#ffd166" />
+              <path d="M28 16 C19 6, 12 13, 21 16 Z" fill="#ffd166" stroke="#fff6e5" stroke-width="1.8" />
+              <path d="M28 16 C37 6, 44 13, 35 16 Z" fill="#ffd166" stroke="#fff6e5" stroke-width="1.8" />
+            </svg>
+
+            <!-- Kawaii Candy Cane SVG -->
+            <svg width="40" height="44" viewBox="0 0 48 54" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Cute Candy Cane">
+              <path d="M17 47 V19 C17 10 31 10 31 19 V24" stroke="#fff6e5" stroke-width="9" stroke-linecap="round" />
+              <path d="M17 47 V19 C17 10 31 10 31 19 V24" stroke="#b83232" stroke-width="9" stroke-linecap="round" stroke-dasharray="5 6" />
+            </svg>
+          </div>
+
+          <p class="teaser-quote">“A little cash, a little luck, and lots of Christmas surprises!”</p>
+          <p class="teaser-sub">Keep your holiday spirit ready — secret festivities await on 24 December!</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Polished Storybook Footer -->
+    <footer class="story-footer">
+      <div class="footer-icons" aria-hidden="true">
+        <span>🎅</span>
+        <span>🦌</span>
+        <span>🎄</span>
+        <span>🎁</span>
+        <span>⛄</span>
+      </div>
+      <div>Made with Christmas Cheer · Santa's Secret Workshop ✨</div>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* =====================================================================
+         1. BUILT-IN PURE JAVASCRIPT QR CODE SVG ENCODER (ZERO CDN REQUIRED)
+            Generates crisp, scannable vector SVG QR codes offline.
+         ===================================================================== */
+      var QRGenerator = (function () {
+        var EXP = new Array(256);
+        var LOG = new Array(256);
+        var x = 1;
+        for (var i = 0; i < 255; i++) {
+          EXP[i] = x;
+          LOG[x] = i;
+          x <<= 1;
+          if (x & 0x100) x ^= 0x11d;
+        }
+        for (var i = 255; i < 512; i++) {
+          EXP[i] = EXP[i - 255];
+        }
+
+        function gfMul(a, b) {
+          if (a === 0 || b === 0) return 0;
+          return EXP[LOG[a] + LOG[b]];
+        }
+
+        function rsGeneratorPoly(degree) {
+          var poly = [1];
+          for (var i = 0; i < degree; i++) {
+            var next = new Array(poly.length + 1).fill(0);
+            for (var j = 0; j < poly.length; j++) {
+              next[j] ^= poly[j];
+              next[j + 1] ^= gfMul(poly[j], EXP[i]);
+            }
+            poly = next;
+          }
+          return poly;
+        }
+
+        function rsComputeECC(data, ecCount) {
+          var gen = rsGeneratorPoly(ecCount);
+          var rem = data.slice();
+          for (var i = 0; i < ecCount; i++) rem.push(0);
+          for (var i = 0; i < data.length; i++) {
+            var factor = rem[i];
+            if (factor !== 0) {
+              for (var j = 0; j < gen.length; j++) {
+                rem[i + j] ^= gfMul(gen[j], factor);
+              }
+            }
+          }
+          return rem.slice(data.length);
+        }
+
+        var SPECS = [
+          [1, 21, 19, 7, 1, []],
+          [2, 25, 34, 10, 1, [6, 18]],
+          [3, 29, 55, 15, 1, [6, 22]],
+          [4, 33, 80, 20, 1, [6, 26]],
+          [5, 37, 108, 26, 1, [6, 30]],
+          [6, 41, 136, 18, 2, [6, 34]]
+        ];
+
+        function chooseSpec(byteLen) {
+          for (var i = 0; i < SPECS.length; i++) {
+            if (byteLen + 2 <= SPECS[i][2]) return SPECS[i];
+          }
+          return SPECS[SPECS.length - 1];
+        }
+
+        function encodeBytes(text) {
+          var bytes = [];
+          for (var i = 0; i < text.length; i++) {
+            var code = text.charCodeAt(i);
+            if (code < 0x80) {
+              bytes.push(code);
+            } else if (code < 0x800) {
+              bytes.push(0xc0 | (code >> 6), 0x80 | (code & 0x3f));
+            } else {
+              bytes.push(0xe0 | (code >> 12), 0x80 | ((code >> 6) & 0x3f), 0x80 | (code & 0x3f));
+            }
+          }
+          return bytes;
+        }
+
+        function buildMatrix(text) {
+          var rawBytes = encodeBytes(text);
+          var spec = chooseSpec(rawBytes.length);
+          var size = spec[1];
+          var dataCap = spec[2];
+          var ecPerBlock = spec[3];
+          var numBlocks = spec[4];
+          var alignCoords = spec[5];
+
+          var bits = [];
+          function pushBits(val, len) {
+            for (var b = len - 1; b >= 0; b--) {
+              bits.push((val >>> b) & 1);
+            }
+          }
+
+          pushBits(4, 4);
+          pushBits(rawBytes.length, 8);
+          for (var i = 0; i < rawBytes.length; i++) {
+            pushBits(rawBytes[i], 8);
+          }
+
+          var maxBits = dataCap * 8;
+          var termLen = Math.min(4, maxBits - bits.length);
+          pushBits(0, termLen);
+          while (bits.length % 8 !== 0) bits.push(0);
+
+          var padBytes = [0xec, 0x11];
+          var padIdx = 0;
+          while (bits.length < maxBits) {
+            pushBits(padBytes[padIdx % 2], 8);
+            padIdx++;
+          }
+
+          var dataCodewords = [];
+          for (var i = 0; i < bits.length; i += 8) {
+            var byteVal = 0;
+            for (var b = 0; b < 8; b++) byteVal = (byteVal << 1) | bits[i + b];
+            dataCodewords.push(byteVal);
+          }
+
+          var blockLen = Math.floor(dataCap / numBlocks);
+          var dataBlocks = [];
+          var ecBlocks = [];
+          var offset = 0;
+          for (var b = 0; b < numBlocks; b++) {
+            var len = blockLen + (b >= numBlocks - (dataCap % numBlocks) && (dataCap % numBlocks) !== 0 ? 1 : 0);
+            var slice = dataCodewords.slice(offset, offset + len);
+            offset += len;
+            dataBlocks.push(slice);
+            ecBlocks.push(rsComputeECC(slice, ecPerBlock));
+          }
+
+          var finalStream = [];
+          var maxBlockLen = dataBlocks[dataBlocks.length - 1].length;
+          for (var i = 0; i < maxBlockLen; i++) {
+            for (var b = 0; b < numBlocks; b++) {
+              if (i < dataBlocks[b].length) finalStream.push(dataBlocks[b][i]);
+            }
+          }
+          for (var i = 0; i < ecPerBlock; i++) {
+            for (var b = 0; b < numBlocks; b++) {
+              finalStream.push(ecBlocks[b][i]);
+            }
+          }
+
+          var modules = Array.from({ length: size }, function () { return new Array(size).fill(0); });
+          var isFunc = Array.from({ length: size }, function () { return new Array(size).fill(false); });
+
+          function setFunc(r, c, val) {
+            if (r >= 0 && r < size && c >= 0 && c < size) {
+              modules[r][c] = val ? 1 : 0;
+              isFunc[r][c] = true;
+            }
+          }
+
+          function placeFinder(top, left) {
+            for (var r = -1; r <= 7; r++) {
+              for (var c = -1; c <= 7; c++) {
+                var inOuter = r >= 0 && r <= 6 && c >= 0 && c <= 6;
+                var inBorder = r === 0 || r === 6 || c === 0 || c === 6;
+                var inCenter = r >= 2 && r <= 4 && c >= 2 && c <= 4;
+                setFunc(top + r, left + c, inOuter && (inBorder || inCenter));
+              }
+            }
+          }
+          placeFinder(0, 0);
+          placeFinder(0, size - 7);
+          placeFinder(size - 7, 0);
+
+          for (var i = 0; i < alignCoords.length; i++) {
+            for (var j = 0; j < alignCoords.length; j++) {
+              var ar = alignCoords[i];
+              var ac = alignCoords[j];
+              if (isFunc[ar][ac]) continue;
+              for (var r = -2; r <= 2; r++) {
+                for (var c = -2; c <= 2; c++) {
+                  var dark = Math.abs(r) === 2 || Math.abs(c) === 2 || (r === 0 && c === 0);
+                  setFunc(ar + r, ac + c, dark);
+                }
+              }
+            }
+          }
+
+          for (var i = 8; i < size - 8; i++) {
+            if (!isFunc[6][i]) setFunc(6, i, i % 2 === 0);
+            if (!isFunc[i][6]) setFunc(i, 6, i % 2 === 0);
+          }
+
+          setFunc(size - 8, 8, true);
+          for (var i = 0; i < 9; i++) {
+            if (!isFunc[8][i]) setFunc(8, i, false);
+            if (!isFunc[i][8]) setFunc(i, 8, false);
+          }
+          for (var i = 0; i < 8; i++) {
+            if (!isFunc[8][size - 1 - i]) setFunc(8, size - 1 - i, false);
+            if (!isFunc[size - 1 - i][8]) setFunc(size - 1 - i, 8, false);
+          }
+
+          var bitIdx = 0;
+          var totalBits = finalStream.length * 8;
+          var upward = true;
+          for (var right = size - 1; right >= 1; right -= 2) {
+            if (right === 6) right = 5;
+            for (var step = 0; step < size; step++) {
+              var r = upward ? size - 1 - step : step;
+              for (var dx = 0; dx < 2; dx++) {
+                var c = right - dx;
+                if (!isFunc[r][c]) {
+                  var bit = 0;
+                  if (bitIdx < totalBits) {
+                    bit = (finalStream[bitIdx >>> 3] >>> (7 - (bitIdx & 7))) & 1;
+                    bitIdx++;
+                  }
+                  if ((r + c) % 2 === 0) bit ^= 1;
+                  modules[r][c] = bit;
+                }
+              }
+            }
+            upward = !upward;
+          }
+
+          var formatBits = 0x77c4;
+          for (var i = 0; i < 15; i++) {
+            var bit = (formatBits >>> i) & 1;
+            if (i < 6) modules[i][8] = bit;
+            else if (i < 8) modules[i + 1][8] = bit;
+            else modules[size - 15 + i][8] = bit;
+
+            if (i < 8) modules[8][size - 1 - i] = bit;
+            else if (i < 9) modules[8][15 - i] = bit;
+            else modules[8][14 - i] = bit;
+          }
+
+          return modules;
+        }
+
+        function createSVG(text, darkColor, lightColor) {
+          var matrix = buildMatrix(text);
+          var n = matrix.length;
+          var quiet = 3;
+          var total = n + quiet * 2;
+          var rects = [];
+          for (var r = 0; r < n; r++) {
+            for (var c = 0; c < n; c++) {
+              if (matrix[r][c]) {
+                rects.push('<rect x="' + (c + quiet) + '" y="' + (r + quiet) + '" width="1" height="1" />');
+              }
+            }
+          }
+          return (
+            '<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 ' +
+            total + " " + total +
+            '" shape-rendering="crispEdges">' +
+            '<rect width="100%" height="100%" fill="' + lightColor + '" />' +
+            '<g fill="' + darkColor + '">' + rects.join("") + "</g>" +
+            "</svg>"
+          );
+        }
+
+        return { createSVG: createSVG };
+      })();
+
+      /* =====================================================================
+         2. PARTICIPANTS & VIEW NAVIGATION (100% SAFE FOR FILE:// ON IOS/ANDROID)
+         ===================================================================== */
+      var PARTICIPANTS = [
+        { name: "Min Yue", icon: "🎅" },
+        { name: "Sze Jie", icon: "🦌" },
+        { name: "An Ni", icon: "🎄" },
+        { name: "Xin Yu", icon: "⛄" },
+        { name: "Yi Bin", icon: "🎁" },
+        { name: "Leng Jin", icon: "🍬" },
+        { name: "Wen Han", icon: "💵" },
+        { name: "Kai Le", icon: "🔔" }
+      ];
+
+      var PARTY_LAN_URL = "http://192.168.0.200:3000/christmas/";
+
+      var portalView = document.getElementById("portal-view");
+      var inviteView = document.getElementById("invite-view");
+      var guestGrid = document.getElementById("guest-grid");
+      var guestNameDisplay = document.getElementById("guest-name-display");
+      var greetingGuestName = document.getElementById("greeting-guest-name");
+      var backBtn = document.getElementById("back-btn");
+      var qrSection = document.getElementById("qr-section");
+      var qrContainer = document.getElementById("qr-svg-container");
+
+      function isQrUnlocked() {
+        // Reveal only on or after 24 December 2026 (Month is 0-indexed: 11 = December)
+        var unlockDate = new Date(2026, 11, 24, 0, 0, 0);
+        if (new Date() >= unlockDate) {
+          return true;
+        }
+        // Optional silent host preview override (#unlockqr or ?unlockqr=1)
+        try {
+          var hashStr = (window.location.hash || "").toLowerCase();
+          var searchStr = (window.location.search || "").toLowerCase();
+          if (hashStr.indexOf("unlockqr") !== -1 || searchStr.indexOf("unlockqr=1") !== -1) {
+            return true;
+          }
+        } catch (err) {
+          // Safe fallback on restricted file:// environments
+        }
+        return false;
+      }
+
+      function syncQrVisibility() {
+        if (isQrUnlocked()) {
+          if (!qrContainer.innerHTML) {
+            qrContainer.innerHTML = QRGenerator.createSVG(PARTY_LAN_URL, "#23533a", "#ffffff");
+          }
+          qrSection.removeAttribute("hidden");
+          qrSection.classList.add("is-unlocked");
+        } else {
+          qrSection.classList.remove("is-unlocked");
+          qrSection.setAttribute("hidden", "");
+          qrContainer.innerHTML = "";
+        }
+      }
+
+      function safeScrollTop() {
+        try {
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        } catch (e) {
+          window.scrollTo(0, 0);
+        }
+      }
+
+      function safeUpdateHash(guestName) {
+        try {
+          if (guestName) {
+            window.location.hash = "guest=" + encodeURIComponent(guestName);
+          } else if (window.location.hash) {
+            if (window.history && typeof window.history.replaceState === "function" && window.location.protocol !== "file:") {
+              window.history.replaceState(null, "", window.location.pathname + window.location.search);
+            } else {
+              window.location.hash = "";
+            }
+          }
+        } catch (err) {
+          // Safely ignore SecurityError in restricted mobile file viewers
+        }
+      }
+
+      function renderGuestButtons() {
+        guestGrid.innerHTML = "";
+        for (var i = 0; i < PARTICIPANTS.length; i++) {
+          (function (person) {
+            var btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "guest-card-btn";
+            btn.innerHTML =
+              '<span class="guest-avatar" aria-hidden="true">' + person.icon + '</span>' +
+              '<span class="guest-info">' +
+                '<span class="guest-for-label">' +
+                  '<span>For</span>' +
+                  '<span class="guest-tap-hint">Open →</span>' +
+                '</span>' +
+                '<span class="guest-name-text">' + person.name + '</span>' +
+              '</span>';
+
+            btn.addEventListener("click", function () {
+              openInvitation(person.name, true);
+            });
+            guestGrid.appendChild(btn);
+          })(PARTICIPANTS[i]);
+        }
+      }
+
+      function openInvitation(name, syncHash) {
+        guestNameDisplay.textContent = name;
+        greetingGuestName.textContent = name;
+        portalView.classList.add("hidden");
+        inviteView.classList.remove("hidden");
+        inviteView.classList.remove("animate-in");
+        void inviteView.offsetWidth;
+        inviteView.classList.add("animate-in");
+        if (syncHash) safeUpdateHash(name);
+        safeScrollTop();
+      }
+
+      function showPortal(syncHash) {
+        inviteView.classList.add("hidden");
+        portalView.classList.remove("hidden");
+        portalView.classList.remove("animate-in");
+        void portalView.offsetWidth;
+        portalView.classList.add("animate-in");
+        if (syncHash) safeUpdateHash("");
+        safeScrollTop();
+      }
+
+      function checkInitialRoute() {
+        try {
+          var targetName = "";
+          if (window.location.hash && window.location.hash.indexOf("guest=") !== -1) {
+            var rawHash = window.location.hash.split("guest=")[1].split("&")[0];
+            targetName = decodeURIComponent(rawHash);
+          } else if (window.location.search && window.location.search.indexOf("guest=") !== -1) {
+            var params = new URLSearchParams(window.location.search);
+            targetName = params.get("guest") || "";
+          }
+
+          if (targetName) {
+            for (var i = 0; i < PARTICIPANTS.length; i++) {
+              if (PARTICIPANTS[i].name.toLowerCase() === targetName.trim().toLowerCase()) {
+                openInvitation(PARTICIPANTS[i].name, false);
+                return;
+              }
+            }
+          }
+        } catch (err) {
+          // Safe fallback if URL APIs are restricted
+        }
+        showPortal(false);
+      }
+
+      renderGuestButtons();
+      syncQrVisibility();
+      backBtn.addEventListener("click", function () {
+        showPortal(true);
+      });
+      window.addEventListener("hashchange", function () {
+        syncQrVisibility();
+        checkInitialRoute();
+      });
+      checkInitialRoute();
+    })();
+  </script>
+</body>
+</html>
